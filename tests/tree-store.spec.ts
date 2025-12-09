@@ -57,17 +57,20 @@ describe('TreeStore', () => {
   describe('getAllChildren', () => {
     it('should return all nested children', () => {
       const children = treeStore.getAllChildren(1);
-      expect(children).toHaveLength(6);
+      expect(children).toHaveLength(7);
       const ids = children.map(c => c.id);
       expect(ids).toContain('91064lcee');
       expect(ids).toContain(3);
       expect(ids).toContain(4);
+      expect(ids).toContain(5);
+      expect(ids).toContain(6);
       expect(ids).toContain(7);
+      expect(ids).toContain(8);
     });
   });
 
   describe('getAllParents', () => {
-    it('should return parent chain', () => {
+    it('should return parent chain from closest to root', () => {
       const parents = treeStore.getAllParents(7);
       expect(parents).toHaveLength(3);
       expect(parents.map(p => p.id)).toEqual([4, '91064lcee', 1]);

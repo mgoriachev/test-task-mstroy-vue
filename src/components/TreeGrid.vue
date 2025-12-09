@@ -102,16 +102,13 @@ const isItemVisible = (item: TreeItem): boolean => {
     if (!expandedItems.value.has(currentId)) {
       return false;
     }
-    
-    // Получаем родительский элемент - явно указываем тип
+
     const parentItem = treeStore.value?.getItem(currentId) as TreeItem | undefined;
     
     if (!parentItem) {
-      // Если родитель не найден, считаем что элемент виден
       return true;
     }
-    
-    // Переходим к следующему родителю
+
     currentId = parentItem.parent;
   }
   

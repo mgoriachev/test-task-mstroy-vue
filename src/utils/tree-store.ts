@@ -61,28 +61,24 @@ export class TreeStore {
     return result;
   }
 
-getAllParents(id: string | number): TreeItems {
-  const result: TreeItems = [];
-  let currentId: string | number | null = id;
-  const item = this.getItem(id);
+  getAllParents(id: string | number): TreeItems {
+    const result: TreeItems = [];
+    let currentId: string | number | null = id;
 
-  if (!item) {
+    currentId = this.parentMap.get(currentId) ?? null;
+    
+    while (currentId !== null) {
+      const parent = this.getItem(currentId);
+      if (parent) {
+        result.push(parent);
+        currentId = this.parentMap.get(currentId) ?? null;
+      } else {
+        currentId = null;
+      }
+    }
+    
     return result;
   }
-
-  currentId = item.parent;
-  while (currentId !== null && currentId !== undefined) {
-    const parent = this.getItem(currentId);
-    if (parent) {
-      result.push(parent);
-      currentId = parent.parent;
-    } else {
-      currentId = null;
-    }
-  }
-
-  return result.reverse();
-}
 
   addItem(item: TreeItem): void {
     if (this.itemsMap.has(item.id)) {
